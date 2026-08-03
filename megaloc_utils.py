@@ -147,7 +147,7 @@ def get_megaloc_model(device=None):
         # ── END MPS FIX ──────────────────────────────────────────────
         with autocast(dev, dtype=torch.bfloat16):
             # use default mode to cut down on compile time
-            _megaloc_model = torch.compile(model) 
+            _megaloc_model = model
 
         print(f"[MEGALOC] Model ready. Output dim: {MEGALOC_RAW_DIM}")
         return _megaloc_model
@@ -260,6 +260,8 @@ def fit_pca(descriptors, n_components=MEGALOC_PCA_DIM, whiten=True):
     global _pca_model
     from sklearn.decomposition import PCA
 
+import utils.transport
+import utils.session
     print(f"[MEGALOC-PCA] Fitting PCA: {descriptors.shape[1]} -> {n_components} dims "
           f"on {descriptors.shape[0]} samples...")
 
